@@ -7,10 +7,12 @@
 }
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   font-family: "Exo", sans-serif;
+  overflow-x: clip;
 }
 a {
   text-decoration: none;
@@ -95,6 +97,7 @@ img {
 .hero-section {
   border: 2px solid #000;
   border-bottom: 3px solid black;
+  overflow: clip;
 }
 .hero-content {
   display: flex;
@@ -444,6 +447,7 @@ img {
   padding-bottom: 70px;
   border: #000 2px solid;
   border-bottom: 3px solid black;
+  overflow: clip;
 }
 .author-head {
   margin: auto;
