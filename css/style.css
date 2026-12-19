@@ -26,6 +26,7 @@ ul {
 }
 img {
   width: 100%;
+  max-width: 100%;
 }
 .translate {
   transition: all 0.3s;
@@ -129,8 +130,9 @@ img {
 }
 
 .hero-section .img-hero {
-  width: 550px;
-  height: 380px;
+  width: 100%;
+  max-width: 550px;
+  aspect-ratio: 550 / 380;
   border: 5px solid black;
   transform: rotate(2deg);
   transition: all 0.3s;
@@ -914,78 +916,7 @@ img {
 /* ======== MEDIA QUERY ======== */
 /* ============================= */
 
-/* Small devices (mobile) */
-@media screen and (max-width: 640px) {
-  .container {
-    width: 95%;
-  }
-
-  .hero-content {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-
-  .child {
-    width: 100%;
-  }
-
-  .h-hero {
-    font-size: 40px;
-    line-height: 50px;
-  }
-
-  .p-hero {
-    font-size: 18px;
-    padding: 12px;
-  }
-
-  .Articles-content {
-    flex-direction: column;
-  }
-
-  .Artic-1,
-  .Artic-2 {
-    width: 100%;
-    position: static;
-  }
-
-  .three-author {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .author-act {
-    width: 100%;
-  }
-
-  .reb-landr {
-    flex-direction: column;
-  }
-
-  .reb-left,
-  .reb-right {
-    width: 100%;
-  }
-
-  .footer-cont .foot-top {
-    flex-direction: column;
-    gap: 40px;
-  }
-
-  .foot-bottom {
-    flex-direction: column;
-    gap: 20px;
-    text-align: center;
-  }
-
-  .foot-left .REVIEW,
-  .foot-left .CATEGORIES-footer {
-    width: 100%;
-  }
-}
-/* ############################################################## */
-@media screen and (max-width: 1024px) and (min-width: 641px) {
+@media screen and (max-width: 1024px) {
   .container {
     width: 90%;
   }
@@ -996,6 +927,10 @@ img {
 
   .child {
     width: 100%;
+  }
+
+  .hero-section .img-hero {
+    margin: auto;
   }
 
   .Articles-content {
@@ -1014,7 +949,7 @@ img {
   }
 
   .author-act {
-    width: 48%;
+    width: calc(50% - 10px);
   }
 
   .reb-landr {
@@ -1026,38 +961,179 @@ img {
     width: 100%;
   }
 
-  .footer-cont .foot-top {
-    flex-direction: column;
+  .reb-left {
+    top: 0;
   }
 
-  .foot-left,
-  .foot-right {
+  .footer-cont .foot-top {
+    flex-direction: column;
+    gap: 50px;
+  }
+
+  .foot-top .foot-left,
+  .foot-top .foot-right {
     width: 100%;
   }
 }
 
-@media screen and (min-width: 1025px) {
+@media screen and (max-width: 768px) {
+  .header {
+    top: 8px;
+  }
+
   .container {
-    width: 80%;
+    width: 94%;
+  }
+
+  .navbar {
+    padding: 10px 14px;
+  }
+
+  .logo {
+    font-size: 22px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-btn {
+    padding: 7px 10px;
+    font-size: 13px;
+  }
+
+  .hero-section {
+    padding-top: 145px;
   }
 
   .hero-content {
-    flex-direction: row;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
   }
 
-  .Articles-content {
-    flex-direction: row;
+  .h-hero {
+    font-size: clamp(42px, 12vw, 68px);
+    line-height: 1.05;
   }
 
-  .three-author {
-    flex-direction: row;
+  .p-hero {
+    font-size: 18px;
+    line-height: 28px;
   }
 
-  .reb-landr {
-    flex-direction: row;
+  .btn-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
 
-  .footer-cont .foot-top {
-    flex-direction: row;
+  .btn-hero .btn1 {
+    margin-right: 0;
+  }
+
+  .hero-section .img-hero {
+    aspect-ratio: 550 / 380;
+  }
+
+  .Artic-1 .head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .head .title {
+    font-size: clamp(24px, 8vw, 32px);
+  }
+
+  .article-box {
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .three-article .article-box .img-artic {
+    width: 100%;
+  }
+
+  .img-artic .NEW {
+    left: auto;
+    right: -8px;
+  }
+
+  .cont-artic {
+    margin-left: 0;
+    margin-top: 20px;
+  }
+
+  .tech-cont .ul-tech ul {
+    flex-wrap: wrap;
+    gap: 10px 20px;
+  }
+
+  .btn-load {
+    padding: 14px 20px;
+    font-size: 16px;
+  }
+
+  .author-head h2,
+  .reb-head h2 {
+    font-size: clamp(32px, 10vw, 48px);
+  }
+
+  .author-tit::after {
+    left: 50%;
+    transform: translateX(-50%) rotate(2deg);
+  }
+
+  .author-act {
+    width: 100%;
+  }
+
+  .reb-head::after {
+    left: 50%;
+    transform: translateX(-50%) rotate(-1deg);
+  }
+
+  .reb-left h3 {
+    font-size: 28px;
+  }
+
+  .reb-lbtn {
+    width: 100%;
+  }
+
+  .reb-lbtn button {
+    width: 100%;
+    padding: 20px 16px;
+    font-size: 20px;
+  }
+
+  .reb-right {
+    padding: 20px;
+  }
+
+  .foot-left {
+    flex-direction: column;
+  }
+
+  .foot-left .REVIEW,
+  .foot-left .CATEGORIES-footer {
+    width: 100%;
+  }
+
+  .foot-bottom {
+    flex-direction: column;
+    gap: 20px;
+    text-align: center;
+  }
+
+  .foot-bottom .bottom-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .foot-bottom .bottom-links a {
+    margin-left: 0;
   }
 }
